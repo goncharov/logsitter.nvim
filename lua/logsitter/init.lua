@@ -12,8 +12,6 @@ require("logsitter.types.logger")
 
 local DefaultOptions = require("logsitter.options")
 
-local tsutils = require("nvim-treesitter.ts_utils")
-
 local constants = require("logsitter.constants")
 local u = require("logsitter.utils")
 
@@ -114,8 +112,7 @@ function M.log()
 
 	local winnr = vim.api.nvim_get_current_win()
 
-	---@type TSNode
-	local node = tsutils.get_node_at_cursor(winnr)
+	local node = vim.treesitter.get_node()
 
 	if node == nil then
 		vim.cmd('echoerr "No node found"')
